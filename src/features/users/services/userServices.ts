@@ -1,6 +1,6 @@
 import { type User } from '../types/user';
 
-const BASE_URL = 'https://jsonplaceholder.typicode.com/users';
+const BASE_URL = 'https://jsonplaceholder.typicode.com/';
 
 /**
  * Busca a lista de usuários da API JSONPlaceholder.
