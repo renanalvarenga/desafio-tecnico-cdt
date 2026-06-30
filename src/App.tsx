@@ -6,6 +6,7 @@ import type { User } from './features/users/types/user';
 import { Loader } from './components/Loader';
 import { ErrorMessage } from './components/ErrorMessage';
 import { UserCard } from './features/users/components/UserCard';
+import { UserModal } from './features/users/components/UserModal';
 
 const Header = styled.header`
   margin-bottom: 2.5rem;
@@ -58,6 +59,7 @@ function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
 
   // Função responsável por buscar os dados da API
   const fetchUsers = async () => {
@@ -104,7 +106,7 @@ function App() {
       />
 
       {loading && <Loader />}
-      
+
       {error && <ErrorMessage message={error} onRetry={fetchUsers} />}
 
       {!loading && !error && (
@@ -114,7 +116,7 @@ function App() {
               <UserCard
                 key={user.id}
                 user={user}
-                onClick={() => console.log('Clicou no usuário:', user.id)} // Será substituído pelo Modal
+                onClick={() => setSelectedUser(user)}
               />
             ))
           ) : (
@@ -122,6 +124,11 @@ function App() {
           )}
         </Grid>
       )}
+
+      <UserModal
+        user={selectedUser}
+        onClose={() => setSelectedUser(null)}
+      />
     </>
   );
 }
