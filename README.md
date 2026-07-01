@@ -1,75 +1,36 @@
-# React + TypeScript + Vite
+# 👥 Diretório de Usuários
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Uma aplicação web moderna, responsiva e robusta para listagem e filtragem de usuários. O projeto consome dados de uma API externa, implementa estados visuais para fluxos assíncronos (carregamento, sucesso e erro) e conta com uma suíte de testes automatizados resilientes utilizando **Vitest**, **React Testing Library** e **Mock Service Worker (MSW)**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Funcionalidades
 
-## React Compiler
+*   **Listagem de Usuários:** Renderização dinâmica de perfis de usuários consumidos da API JSONPlaceholder.
+*   **Busca em Tempo Real:** Filtro preditivo por nome que atualiza a interface instantaneamente.
+*   **Estados de Resiliência (UX/UI):**
+    *   *Loading State:* Feedback visual amigável enquanto os dados estão sendo buscados.
+    *   *Error State:* Tratamento de falhas de requisição com tela de erro explicativa e botão para tentar novamente.
+    *   *Empty State:* Feedback claro caso nenhum usuário corresponda ao termo pesquisado.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tecnologias Utilizadas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+*   **React** (com TypeScript)
+*   **Vite** (Build tool rápida e leve)
+*   **Vitest** (Framework de testes unitários e de integração)
+*   **React Testing Library** (Testes focados no comportamento do usuário)
+*   **MSW (Mock Service Worker)** (Interceptação de requisições HTTP a nível de rede para testes realistas)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🧪 Suíte de Testes
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Os testes automatizados foram desenhados para garantir a confiabilidade da aplicação sem depender da estabilidade de servidores externos. 
 
-```
+### Cenários Cobertos:
+1.  **Sucesso no Carregamento e Busca:** Garante que o estado de carregamento é exibido, os dados simulados pelo MSW aparecem na tela com sucesso e o filtro por nome funciona conforme o esperado.
+2.  **Falha na Requisição (Erro 500):** Garanta que, caso a API falhe, a aplicação não quebre e exiba uma mensagem de erro amigável ao usuário com a opção de re-tentativa.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+---
